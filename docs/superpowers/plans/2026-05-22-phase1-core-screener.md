@@ -1,8 +1,8 @@
-# NSE Stock Screener — Phase 1 Implementation Plan
+# NSE Stock Screener: Phase 1 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A live NSE stock screener at a public URL — daily pipeline fetches fundamentals for NIFTY 500, FastAPI serves filtered/sorted data, React UI lets users filter by P/E, ROE, D/E, Revenue Growth, Promoter Holding, Sector.
+**Goal:** A live NSE stock screener at a public URL, daily pipeline fetches fundamentals for NIFTY 500, FastAPI serves filtered/sorted data, React UI lets users filter by P/E, ROE, D/E, Revenue Growth, Promoter Holding, Sector.
 
 **Architecture:** APScheduler inside FastAPI fetches fundamentals daily at 6:30 AM IST via yfinance + NSE public shareholding CSVs, stores in SQLite. FastAPI REST API serves pre-computed data with SQL-level filtering. React (Vite + TypeScript) on Vercel consumes the API.
 
@@ -324,7 +324,7 @@ def db_session():
 pytest tests/test_queries.py -v
 ```
 
-Expected: `ImportError` or `ModuleNotFoundError` — `queries` doesn't exist yet.
+Expected: `ImportError` or `ModuleNotFoundError`, `queries` doesn't exist yet.
 
 - [ ] **Step 4: Write `backend/database/queries.py`**
 
@@ -448,7 +448,7 @@ def get_distinct_sectors(session: Session) -> list[str]:
     ).all())
 ```
 
-- [ ] **Step 5: Run tests — expect pass**
+- [ ] **Step 5: Run tests: expect pass**
 
 ```powershell
 pytest tests/test_queries.py -v
@@ -537,13 +537,13 @@ def test_load_symbols_reads_csv(tmp_path):
     assert symbols == ["TESTCORP"]
 ```
 
-- [ ] **Step 2: Run tests — expect fail**
+- [ ] **Step 2: Run tests: expect fail**
 
 ```powershell
 pytest tests/test_pipeline.py -v
 ```
 
-Expected: `ImportError` — `fetcher` doesn't exist yet.
+Expected: `ImportError`: `fetcher` doesn't exist yet.
 
 - [ ] **Step 3: Write `backend/pipeline/fetcher.py`**
 
@@ -619,7 +619,7 @@ def load_symbols(csv_path: str) -> list[str]:
     return df["Symbol"].dropna().tolist()
 ```
 
-- [ ] **Step 4: Run tests — expect pass**
+- [ ] **Step 4: Run tests: expect pass**
 
 ```powershell
 pytest tests/test_pipeline.py -v
@@ -678,7 +678,7 @@ def test_fetch_promoter_holdings_returns_empty_on_failure():
     assert result == {}
 ```
 
-- [ ] **Step 2: Run new tests — expect fail**
+- [ ] **Step 2: Run new tests, expect fail**
 
 ```powershell
 pytest tests/test_pipeline.py::test_fetch_promoter_holdings_parses_csv -v
@@ -755,11 +755,11 @@ def fetch_promoter_holdings() -> dict[str, float]:
             logger.warning(f"Failed to load {url}: {e}")
             continue
 
-    logger.error("Could not load NSE promoter holdings from any URL — using empty dict")
+    logger.error("Could not load NSE promoter holdings from any URL, using empty dict")
     return {}
 ```
 
-- [ ] **Step 4: Run all pipeline tests — expect pass**
+- [ ] **Step 4: Run all pipeline tests, expect pass**
 
 ```powershell
 pytest tests/test_pipeline.py -v
@@ -953,7 +953,7 @@ app.include_router(sectors.router, prefix="/api")
 python -c "from backend.api.main import app; print('OK')"
 ```
 
-Expected: `OK` (scheduler will not start — lifespan only runs on server start).
+Expected: `OK` (scheduler will not start, lifespan only runs on server start).
 
 - [ ] **Step 4: Commit**
 
@@ -1176,9 +1176,9 @@ $env:CORS_ORIGINS = "http://localhost:5173"
 uvicorn backend.api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Open `http://localhost:8000/api/meta` in browser — expect `{"last_updated":null,"total_stocks":0,"pipeline_status":"empty"}` (DB is empty until pipeline runs).
+Open `http://localhost:8000/api/meta` in browser, expect `{"last_updated":null,"total_stocks":0,"pipeline_status":"empty"}` (DB is empty until pipeline runs).
 
-Open `http://localhost:8000/docs` — confirm Swagger UI shows all endpoints.
+Open `http://localhost:8000/docs`: confirm Swagger UI shows all endpoints.
 
 - [ ] **Step 6: Commit**
 
@@ -1287,7 +1287,7 @@ VITE_API_URL=http://localhost:8000
 npm run dev
 ```
 
-Open `http://localhost:5173` — expect the default Vite page (we haven't replaced App.tsx yet).
+Open `http://localhost:5173`: expect the default Vite page (we haven't replaced App.tsx yet).
 
 - [ ] **Step 10: Commit**
 
@@ -1492,7 +1492,7 @@ function NumInput({
       <input
         type="number"
         value={value}
-        placeholder={placeholder ?? "—"}
+        placeholder={placeholder ?? "-"}
         onChange={(e) => onChange(field, e.target.value)}
         className="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg bg-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       />
@@ -1585,7 +1585,7 @@ import type { Stock } from "../types/stock";
 
 const col = createColumnHelper<Stock>();
 
-const dash = <span className="text-slate-300">—</span>;
+const dash = <span className="text-slate-300">-</span>;
 
 function fmt(v: number | null | undefined, d = 1) {
   return v != null ? v.toFixed(d) : dash;
@@ -1787,7 +1787,7 @@ function Row({ label, value, percentile, higherBetter = true }: {
     <div className="flex justify-between items-center py-2.5 border-b border-slate-100 last:border-0">
       <span className="text-sm text-slate-500">{label}</span>
       <div className="flex items-center gap-3">
-        <span className="text-sm font-medium text-slate-800">{value ?? "—"}</span>
+        <span className="text-sm font-medium text-slate-800">{value ?? "-"}</span>
         {percentile != null && (
           <span className={`text-xs font-semibold ${pctColor}`}>{percentile}th pct</span>
         )}
@@ -1983,7 +1983,7 @@ cd frontend && npx tsc --noEmit
 
 Expected: no errors.
 
-- [ ] **Step 5: Start backend and frontend — verify end-to-end**
+- [ ] **Step 5: Start backend and frontend, verify end-to-end**
 
 Terminal 1 (backend):
 ```powershell
@@ -2008,14 +2008,14 @@ In a third terminal:
 python -c "import asyncio; from backend.pipeline.scheduler import run_pipeline; asyncio.run(run_pipeline())"
 ```
 
-Wait ~10-30 minutes for 500 stocks to be fetched. After completion, refresh `http://localhost:5173` — table should now show stocks.
+Wait ~10-30 minutes for 500 stocks to be fetched. After completion, refresh `http://localhost:5173`, table should now show stocks.
 
 - [ ] **Step 7: Commit**
 
 ```bash
 cd ..
 git add frontend/src/
-git commit -m "feat: StockDetailModal, App assembly — full screener UI working end-to-end"
+git commit -m "feat: StockDetailModal, App assembly, full screener UI working end-to-end"
 ```
 
 ---
@@ -2056,14 +2056,14 @@ restartPolicyMaxRetries = 3
 - [ ] **Step 3: Write `.env.example`** (project root)
 
 ```
-# Database — use SQLite locally, set to PostgreSQL URL on Railway
+# Database: use SQLite locally, set to PostgreSQL URL on Railway
 DATABASE_URL=sqlite:///./nse_screener.db
 
 # Pipeline schedule (IST, 24h)
 PIPELINE_RUN_HOUR=6
 PIPELINE_RUN_MINUTE=30
 
-# CORS — add your Vercel URL after deploying
+# CORS: add your Vercel URL after deploying
 CORS_ORIGINS=http://localhost:5173,https://your-app.vercel.app
 
 # Path to NIFTY 500 symbol list
@@ -2082,7 +2082,7 @@ VITE_API_URL=http://localhost:8000
 ```markdown
 # NSE Stock Screener
 
-Screen NIFTY 500 stocks by real fundamentals — P/E, ROE, Debt/Equity, Revenue Growth, and Promoter Holding. Fast filters, clean UI, sub-second results.
+Screen NIFTY 500 stocks by real fundamentals, P/E, ROE, Debt/Equity, Revenue Growth, and Promoter Holding. Fast filters, clean UI, sub-second results.
 
 **Live demo:** [your-app.vercel.app](https://your-app.vercel.app)
 
@@ -2096,7 +2096,7 @@ Screen NIFTY 500 stocks by real fundamentals — P/E, ROE, Debt/Equity, Revenue 
 
 ## How it works
 
-A daily background pipeline (APScheduler, 6:30 AM IST) fetches fundamentals for all 500 stocks and stores them in a database. The API serves pre-computed data — no live scraping on request, sub-second filter response.
+A daily background pipeline (APScheduler, 6:30 AM IST) fetches fundamentals for all 500 stocks and stores them in a database. The API serves pre-computed data, no live scraping on request, sub-second filter response.
 
 ## Local development
 
@@ -2106,7 +2106,7 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn backend.api.main:app --reload --port 8000
 
-# Seed data (first run only — takes ~20 min for 500 stocks)
+# Seed data (first run only: takes ~20 min for 500 stocks)
 python -c "import asyncio; from backend.pipeline.scheduler import run_pipeline; asyncio.run(run_pipeline())"
 
 # Frontend
@@ -2122,7 +2122,7 @@ npm run dev
 1. Connect repo, set root directory to `/`
 2. Add env var: `DATABASE_URL=postgresql://...` (Railway provides this)
 3. Add env var: `CORS_ORIGINS=https://your-app.vercel.app`
-4. Deploy — Railway uses `railway.toml` for start command
+4. Deploy: Railway uses `railway.toml` for start command
 
 **Frontend (Vercel):**
 1. Connect repo, set root directory to `frontend/`
@@ -2158,4 +2158,4 @@ git commit -m "chore: deployment config for Railway + Vercel, updated README"
 
 ---
 
-**Phase 1 complete.** The app is ready to deploy. Backend on Railway, frontend on Vercel — set the two env vars and both services are live.
+**Phase 1 complete.** The app is ready to deploy. Backend on Railway, frontend on Vercel, set the two env vars and both services are live.

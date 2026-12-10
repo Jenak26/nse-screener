@@ -1,15 +1,15 @@
-# NSE Stock Screener — Design Spec
+# NSE Stock Screener: Design Spec
 **Date:** 2026-05-22
 **Status:** Approved
-**Approach:** Option A — React + FastAPI + Background Pipeline, 2 phases
+**Approach:** Option A: React + FastAPI + Background Pipeline, 2 phases
 
 ---
 
 ## Project Summary
 
-A fast, clean NSE stock screener for NIFTY 500 stocks filtered by real fundamentals — P/E, ROE, Debt/Equity, Revenue Growth, Promoter Holding. Positioned as a better-designed, faster alternative to Screener.in. Built for resume targeting FAANG and finance companies (Google, Meta, Amazon, JP Morgan, Goldman Sachs, BlackRock).
+A fast, clean NSE stock screener for NIFTY 500 stocks filtered by real fundamentals, P/E, ROE, Debt/Equity, Revenue Growth, Promoter Holding. Positioned as a better-designed, faster alternative to Screener.in. Built for resume targeting FAANG and finance companies (Google, Meta, Amazon, JP Morgan, Goldman Sachs, BlackRock).
 
-**Core principle:** A daily background pipeline pre-computes all fundamentals. The API serves cached data only — no live yfinance calls on request. Sub-second filter response at any time.
+**Core principle:** A daily background pipeline pre-computes all fundamentals. The API serves cached data only, no live yfinance calls on request. Sub-second filter response at any time.
 
 **Stock universe:** NIFTY 500 (existing `data/nifty500.csv`)
 
@@ -17,7 +17,7 @@ A fast, clean NSE stock screener for NIFTY 500 stocks filtered by real fundament
 
 **Deployment:** React on Vercel (free) + FastAPI on Railway (free tier, permanent URL)
 
-**Auth:** None — public read-only tool
+**Auth:** None: public read-only tool
 
 ---
 
@@ -38,17 +38,17 @@ FastAPI (Railway)
   ├── GET /api/sectors
   └── GET /api/meta
         ↓
-React + Vite (Vercel) — TanStack Query fetches on filter change
-  ├── FilterPanel  — sliders + dropdowns, debounced 300ms
-  ├── StockTable   — TanStack Table, sortable columns, 20/page
-  └── StockDetailModal — row click, all metrics + sector rank
+React + Vite (Vercel), TanStack Query fetches on filter change
+  ├── FilterPanel, sliders + dropdowns, debounced 300ms
+  ├── StockTable, TanStack Table, sortable columns, 20/page
+  └── StockDetailModal, row click, all metrics + sector rank
 ```
 
 ---
 
 ## Two-Phase Scope
 
-### Phase 1 — Core Screener (ship-ready)
+### Phase 1: Core Screener (ship-ready)
 
 **Goal:** A live, usable screener at a public URL. Every metric works. Filter + sort + detail view all functional.
 
@@ -61,14 +61,14 @@ React + Vite (Vercel) — TanStack Query fetches on filter change
 
 **Metrics:** P/E ratio, Market Cap (₹ Cr), ROE (%), Debt/Equity, Revenue Growth YoY (%), Promoter Holding (%), Sector, Last Close Price, 52-Week High
 
-### Phase 2 — Depth
+### Phase 2: Depth
 
 **Goal:** Differentiate from Screener.in. Show depth of engineering and product thinking.
 
 **Deliverables:**
 - Sector comparison view (avg P/E, ROE, stock count per sector)
 - Screener presets saved to localStorage ("High ROE + Low Debt", "Growth Stocks")
-- Historical metric sparklines (ROE/PE over 4 quarters) — requires `metric_history` table
+- Historical metric sparklines (ROE/PE over 4 quarters), requires `metric_history` table
 - PostgreSQL migration (Railway managed DB)
 - README demo GIF
 
@@ -203,9 +203,9 @@ GET /api/meta
 | Data fetching | TanStack Query | v5 |
 | Charts (Phase 2) | Recharts | 2.x |
 | Backend | FastAPI | 0.111+ |
-| Python | 3.12 | — |
+| Python | 3.12 |: |
 | ORM | SQLAlchemy | 2.x |
-| DB Phase 1 | SQLite | — |
+| DB Phase 1 | SQLite |: |
 | DB Phase 2 | PostgreSQL | Railway managed |
 | Scheduler | APScheduler | 3.x |
 | Data source | yfinance | latest |
@@ -215,14 +215,14 @@ GET /api/meta
 
 ## Key Constraints
 
-- **No live data fetch on API request** — pipeline runs daily, API reads DB only
-- **All filtering at SQL level** — `WHERE` clauses in `queries.py`, not Python loops
-- **Free tier deployment** — Railway free tier: 512MB RAM, sufficient for 500-stock pipeline
-- **Windows dev machine** — no TA-Lib dependency in Phase 1 or 2 (not needed)
-- **yfinance rate limits** — pipeline fetches with 1s delay between batches of 10 symbols
-- **NSE shareholding CSV** — quarterly archive at `https://archives.nseindia.com/corporate/shp<MonYYYY>.zip`; `nse_holdings.py` resolves the latest available quarter URL at pipeline run time
-- **Symbol format** — `nifty500.csv` has bare symbols (e.g. `RELIANCE`); fetcher appends `.NS` before calling yfinance (e.g. `RELIANCE.NS`)
-- **Repo restructure** — existing `TraDad/` repo is restructured in-place: old Streamlit/pattern code removed, new `frontend/` and updated `backend/` added. Repo can be renamed to `nse-screener` on GitHub for the resume link.
+- **No live data fetch on API request**, pipeline runs daily, API reads DB only
+- **All filtering at SQL level**: `WHERE` clauses in `queries.py`, not Python loops
+- **Free tier deployment**: Railway free tier: 512MB RAM, sufficient for 500-stock pipeline
+- **Windows dev machine**: no TA-Lib dependency in Phase 1 or 2 (not needed)
+- **yfinance rate limits**: pipeline fetches with 1s delay between batches of 10 symbols
+- **NSE shareholding CSV**: quarterly archive at `https://archives.nseindia.com/corporate/shp<MonYYYY>.zip`; `nse_holdings.py` resolves the latest available quarter URL at pipeline run time
+- **Symbol format**: `nifty500.csv` has bare symbols (e.g. `RELIANCE`); fetcher appends `.NS` before calling yfinance (e.g. `RELIANCE.NS`)
+- **Repo restructure**: existing `TraDad/` repo is restructured in-place: old Streamlit/pattern code removed, new `frontend/` and updated `backend/` added. Repo can be renamed to `nse-screener` on GitHub for the resume link.
 
 ---
 

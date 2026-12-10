@@ -17,7 +17,7 @@ declare module "@tanstack/react-table" {
 
 const col = createColumnHelper<Stock>();
 
-const dash = <span className="text-slate-600">—</span>;
+const dash = <span className="text-slate-600">-</span>;
 
 function signed(v: number | null | undefined) {
   if (v == null) return dash;

@@ -63,5 +63,5 @@ def fetch_promoter_holdings() -> dict[str, float]:
             logger.warning(f"Failed to load {url}: {e}")
             continue
 
-    logger.error("Could not load NSE promoter holdings — using empty dict")
+    logger.error("Could not load NSE promoter holdings, using empty dict")
     return {}

@@ -1,8 +1,8 @@
-# NSE Stock Screener — Phase 2 Depth Plan
+# NSE Stock Screener: Phase 2 Depth Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Differentiate from Screener.in — sector comparison view, saved screener presets, historical metric sparklines, PostgreSQL migration, demo GIF for README.
+**Goal:** Differentiate from Screener.in: sector comparison view, saved screener presets, historical metric sparklines, PostgreSQL migration, demo GIF for README.
 
 **Prerequisite:** Phase 1 deployed and live at a public URL.
 
@@ -347,14 +347,14 @@ export function SectorView() {
                 <td className="px-4 py-3 font-medium text-slate-800">{s.sector}</td>
                 <td className="px-4 py-3 text-slate-500">{s.stock_count}</td>
                 <td className="px-4 py-3">
-                  <span className="text-emerald-600 font-medium">{s.avg_roe?.toFixed(1) ?? "—"}%</span>
+                  <span className="text-emerald-600 font-medium">{s.avg_roe?.toFixed(1) ?? "-"}%</span>
                   {s.avg_roe != null && <Bar value={s.avg_roe} max={maxRoe} color="bg-emerald-400" />}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-slate-700 font-medium">{s.avg_pe?.toFixed(1) ?? "—"}</span>
+                  <span className="text-slate-700 font-medium">{s.avg_pe?.toFixed(1) ?? "-"}</span>
                   {s.avg_pe != null && <Bar value={s.avg_pe} max={maxPe} color="bg-blue-400" />}
                 </td>
-                <td className="px-4 py-3 text-slate-500">{s.avg_debt_to_equity?.toFixed(2) ?? "—"}</td>
+                <td className="px-4 py-3 text-slate-500">{s.avg_debt_to_equity?.toFixed(2) ?? "-"}</td>
               </tr>
             ))}
           </tbody>
@@ -570,7 +570,7 @@ Insert `<PresetBar>` between `<header>` and the tab content (inside `return`, af
 cd frontend && npx tsc --noEmit && npm run dev
 ```
 
-Confirm preset chips appear below the header. Click "High ROE" — ROE min field in FilterPanel should fill with `20`. Click "Save current" — enter a name — preset persists on page refresh.
+Confirm preset chips appear below the header. Click "High ROE", ROE min field in FilterPanel should fill with `20`. Click "Save current", enter a name, preset persists on page refresh.
 
 - [ ] **Step 4: Commit**
 
@@ -615,11 +615,11 @@ On first deploy with the new URL, `init_db()` runs in lifespan and creates all t
 Use any screen recorder (ShareX on Windows is free). Record:
 1. Open the live URL
 2. Set ROE min = 15, Debt max = 0.5
-3. Click a stock row — modal opens with metrics + sparklines
+3. Click a stock row: modal opens with metrics + sparklines
 4. Switch to Sectors tab
 5. Click a built-in preset
 
-Save as `docs/demo.gif` (keep under 5MB — record at 720p, 10fps).
+Save as `docs/demo.gif` (keep under 5MB, record at 720p, 10fps).
 
 - [ ] **Step 5: Update README to reference demo GIF**
 
@@ -646,4 +646,4 @@ git commit -m "feat: PostgreSQL support + demo GIF in README"
 
 ---
 
-**Phase 2 complete.** The project now has sector comparison, preset filtering, historical sparklines, and PostgreSQL in production — ready for the resume.
+**Phase 2 complete.** The project now has sector comparison, preset filtering, historical sparklines, and PostgreSQL in production, ready for the resume.

@@ -1,4 +1,4 @@
-# TraDad Dashboard — Design Spec
+# TraDad Dashboard: Design Spec
 **Date:** 2026-05-17  
 **Status:** Approved  
 **Approach:** 3 phases, progressive depth
@@ -13,7 +13,7 @@ A professional stock market intelligence dashboard for Indian equity markets (NS
 
 **Stock universe:** NIFTY 500 (all scans), filtered to F&O eligible list where applicable (~180 stocks).
 
-**Data source:** Angel One SmartAPI (primary — real-time WebSocket + historical REST). yfinance (fallback — market closed / historical backfill).
+**Data source:** Angel One SmartAPI (primary: real-time WebSocket + historical REST). yfinance (fallback, market closed / historical backfill).
 
 **Budget:** ₹0/month for Phase 1 and 2. Optional VPS (~₹500–1500/month) in Phase 3.
 
@@ -40,7 +40,7 @@ Sector Strength Engine (backend/sectors/)
         ↓
 Signal DB (detected_patterns table)
         ↓
-Streamlit Dashboard (app/) — reads DB only, never scans live
+Streamlit Dashboard (app/): reads DB only, never scans live
         ↓
 Telegram Alerts (backend/alerts/)
 ```
@@ -201,7 +201,7 @@ CREATE TABLE watchlists (
 
 ---
 
-## Phase 1 — Foundation + MVP Scanner
+## Phase 1: Foundation + MVP Scanner
 
 **Deliverable:** A working scanner and dashboard your father can use from day one.
 
@@ -216,8 +216,8 @@ CREATE TABLE watchlists (
 
 **Angel One client** (`backend/data_fetcher/angel_one.py`):
 - Login with TOTP automation using `pyotp`
-- `get_candle_data(symbol, timeframe, from_date, to_date)` — historical REST
-- `get_ltp(symbols)` — last traded price for multiple symbols
+- `get_candle_data(symbol, timeframe, from_date, to_date)`: historical REST
+- `get_ltp(symbols)`: last traded price for multiple symbols
 - Token refresh handled automatically (Angel One tokens expire daily)
 
 **WebSocket feed** (`backend/websocket/feed.py`):
@@ -277,23 +277,23 @@ def detect(candles: pd.DataFrame) -> PatternResult:
 | Volume Breakout | volume > 2.5× 20-period average on up candle | 15m, 1H, Daily |
 | Gap Up Momentum | open > prev close by 0.5%+, sustained above prev high, volume confirmation | Daily, 15m |
 
-**Phase 1 confidence scoring (basic — 2 factors):**
+**Phase 1 confidence scoring (basic: 2 factors):**
 
 ```
-Pattern quality score (0–60)  — based on how cleanly pattern conditions are met
-Volume confirmation (0–40)    — volume vs 20-period average
+Pattern quality score (0–60), based on how cleanly pattern conditions are met
+Volume confirmation (0–40): volume vs 20-period average
 ─────────────────────────────
 Total: 0–100
 ```
 
 Full weighted scoring (5 factors) added in Phase 2.
 
-### 1.4 Dashboard — Phase 1
+### 1.4 Dashboard: Phase 1
 
 **Page 1: Home (`01_home.py`)**
 
 - Auto-refreshes every 15 seconds (Streamlit `st.rerun()`)
-- **Market Overview row:** NIFTY | BANKNIFTY | FINNIFTY — LTP, change%, trend direction (Bullish if price > 20 EMA on 15m, else Bearish), simple colour indicator (green/red)
+- **Market Overview row:** NIFTY | BANKNIFTY | FINNIFTY, LTP, change%, trend direction (Bullish if price > 20 EMA on 15m, else Bearish), simple colour indicator (green/red)
 - **Top 50 Momentum Stocks table:** Ranked by (price change% × volume ratio). Columns: Symbol | LTP | Change% | Volume Ratio | Sector | F&O
 - **Top 50 F&O Stocks table:** Same ranking, filtered to `is_fno = 1` stocks only. Separate tab.
 - **Live Alerts Feed:** Last 20 signals from `detected_patterns`, sorted by `detected_at` DESC. Columns: Time | Symbol | Pattern | Confidence | TF
@@ -303,7 +303,7 @@ Full weighted scoring (5 factors) added in Phase 2.
 
 - **Sidebar filters:**
   - Pattern selector (multi-select from 8 Phase 1 patterns)
-  - Timeframe filter (5m / 15m / 1H / Daily — multi-select)
+  - Timeframe filter (5m / 15m / 1H / Daily, multi-select)
   - Confidence slider (min 50, default 70)
   - Sector filter (dropdown, all sectors from stocks table)
   - F&O only toggle
@@ -347,7 +347,7 @@ nsepython>=2.0               # NSE live quotes, indices
 
 ---
 
-## Phase 2 — Full Intelligence Engine + Options Ideas
+## Phase 2: Full Intelligence Engine + Options Ideas
 
 **Deliverable:** Complete multi-page dashboard with all patterns, full scoring, sector rotation, MTF analysis, and options setup suggestions.
 
@@ -393,14 +393,14 @@ For each detected signal, compute trend direction on 5m, 15m, 1H, Daily, Weekly.
 
 ### 2.6 New Dashboard Pages
 
-- **Momentum Rankings** — Intraday / Swing / Positional tabs, ranked by scoring engine
-- **Breakout Detection** — ATH, 52W, consolidation, volume breakouts with level + retest status
-- **VWAP & Intraday** — Live intraday signals, gap-up tracker, ORB live status
-- **Sector Rotation** — Sector classification cards + top 3 stocks per sector
-- **Relative Strength** — Market leaders vs laggards table
-- **Volume Analysis** — Unusual volume alerts, accumulation/distribution signals
-- **Watchlist** — Add/remove stocks, per-stock alert toggle, notes
-- **Stock Detail** — Click any symbol to see chart (Plotly candlestick), active patterns, MTF table, momentum score, support/resistance levels
+- **Momentum Rankings**: Intraday / Swing / Positional tabs, ranked by scoring engine
+- **Breakout Detection**: ATH, 52W, consolidation, volume breakouts with level + retest status
+- **VWAP & Intraday**: Live intraday signals, gap-up tracker, ORB live status
+- **Sector Rotation**: Sector classification cards + top 3 stocks per sector
+- **Relative Strength**: Market leaders vs laggards table
+- **Volume Analysis**: Unusual volume alerts, accumulation/distribution signals
+- **Watchlist**: Add/remove stocks, per-stock alert toggle, notes
+- **Stock Detail**: Click any symbol to see chart (Plotly candlestick), active patterns, MTF table, momentum score, support/resistance levels
 
 ### 2.7 Options Trade Ideas Page
 
@@ -422,7 +422,7 @@ Requires Angel One options chain API.
 
 ---
 
-## Phase 3 — Analytics, Backtesting & Production
+## Phase 3: Analytics, Backtesting & Production
 
 **Deliverable:** Battle-tested system running on VPS 24/7, with historical performance analytics and PostgreSQL.
 
@@ -459,26 +459,26 @@ Requires Angel One options chain API.
 ### 3.6 Celery + Redis (Optional)
 
 - Replace APScheduler with Celery workers + Redis broker if scan times exceed 30s for full NIFTY 500
-- Only needed if performance becomes a bottleneck — not built unless required
+- Only needed if performance becomes a bottleneck, not built unless required
 
 ---
 
 ## Key Engineering Rules
 
-1. **No live scan on button click** — dashboard always reads from DB
-2. **No secrets in code** — `.env` only, loaded via `python-dotenv`
-3. **Market hours guard on all live-data jobs** — `utils/time_utils.py`
-4. **Angel One token refresh** — handle daily token expiry automatically, log failures, fall back to yfinance
-5. **Graceful degradation** — if Angel One is down, yfinance takes over; if both fail, dashboard shows last stored data with "data delayed" warning
-6. **Windows TA-Lib** — use `pandas-ta` as primary; `TA-Lib` optional (precompiled `.whl` needed on Windows)
-7. **IST throughout** — all timestamps stored and displayed in IST (UTC+5:30)
-8. **One pattern per file** — never combine pattern logic; each file is independently testable
-9. **Confidence threshold for alerts: 70** — configurable in `.env` as `ALERT_MIN_CONFIDENCE`
+1. **No live scan on button click**: dashboard always reads from DB
+2. **No secrets in code**: `.env` only, loaded via `python-dotenv`
+3. **Market hours guard on all live-data jobs**, `utils/time_utils.py`
+4. **Angel One token refresh**: handle daily token expiry automatically, log failures, fall back to yfinance
+5. **Graceful degradation**: if Angel One is down, yfinance takes over; if both fail, dashboard shows last stored data with "data delayed" warning
+6. **Windows TA-Lib**: use `pandas-ta` as primary; `TA-Lib` optional (precompiled `.whl` needed on Windows)
+7. **IST throughout**: all timestamps stored and displayed in IST (UTC+5:30)
+8. **One pattern per file**: never combine pattern logic; each file is independently testable
+9. **Confidence threshold for alerts: 70**: configurable in `.env` as `ALERT_MIN_CONFIDENCE`
 
 ---
 
 ## Open Items / Decisions Deferred
 
-- F&O lot sizes and margin data — fetch from Angel One instruments file at startup
-- Support/resistance calculation method — pivot points vs swing high/low (decide in Phase 2)
-- Streamlit authentication for Phase 3 VPS deployment — built-in Streamlit auth vs simple password page
+- F&O lot sizes and margin data: fetch from Angel One instruments file at startup
+- Support/resistance calculation method: pivot points vs swing high/low (decide in Phase 2)
+- Streamlit authentication for Phase 3 VPS deployment, built-in Streamlit auth vs simple password page

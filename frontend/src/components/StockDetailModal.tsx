@@ -20,7 +20,7 @@ function Metric({ label, value, percentile }: { label: string; value: string | n
     <div className="py-3">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm text-slate-400">{label}</span>
-        <span className="num text-sm font-semibold text-slate-100">{value ?? "—"}</span>
+        <span className="num text-sm font-semibold text-slate-100">{value ?? "-"}</span>
       </div>
       {percentile != null && (
         <div className="mt-2 flex items-center gap-3">
@@ -110,7 +110,7 @@ export function StockDetailModal({ symbol, onClose }: Props) {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-4">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Price</p>
-                <p className="num mt-1 text-2xl font-bold tracking-tight text-white">{fmtPrice(data.price) ?? "—"}</p>
+                <p className="num mt-1 text-2xl font-bold tracking-tight text-white">{fmtPrice(data.price) ?? "-"}</p>
                 {offHigh != null && (
                   <p className={`num mt-1 text-xs ${offHigh >= -5 ? "text-emerald-300" : "text-slate-400"}`}>
                     {offHigh >= -0.05 ? "At 52-week high" : `${Math.abs(offHigh).toFixed(1)}% below 52W high`}
@@ -119,7 +119,7 @@ export function StockDetailModal({ symbol, onClose }: Props) {
               </div>
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-4">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Market cap</p>
-                <p className="num mt-1 text-2xl font-bold tracking-tight text-white">{fmtCap(data.market_cap) ?? "—"}</p>
+                <p className="num mt-1 text-2xl font-bold tracking-tight text-white">{fmtCap(data.market_cap) ?? "-"}</p>
                 {data.fifty_two_week_high != null && (
                   <p className="num mt-1 text-xs text-slate-400">52W high {fmtPrice(data.fifty_two_week_high)}</p>
                 )}

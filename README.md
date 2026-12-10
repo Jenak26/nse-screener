@@ -16,9 +16,9 @@ A high-performance, visually stunning fundamental stock screener for India's NIF
 
 ## 💡 Why I Built This
 
-Every retail investor in India has used Screener.in at some point. It's the go-to tool for fundamental analysis, but it has some real pain points — the UI is dense and ad-heavy, complex filter combinations can be slow, and there's no quick way to compare sectors side by side.
+Every retail investor in India has used Screener.in at some point. It's the go-to tool for fundamental analysis, but it has some real pain points, the UI is dense and ad-heavy, complex filter combinations can be slow, and there's no quick way to compare sectors side by side.
 
-I wanted to build something faster and cleaner. The core idea was simple: **pre-compute everything**. Instead of hitting `yfinance` on every user request (which would take 30+ seconds), a background pipeline runs at 6:30 AM IST every day, fetches data for all 500 stocks, and stores it in a database. Every API call just reads from that database — sub-second, always.
+I wanted to build something faster and cleaner. The core idea was simple: **pre-compute everything**. Instead of hitting `yfinance` on every user request (which would take 30+ seconds), a background pipeline runs at 6:30 AM IST every day, fetches data for all 500 stocks, and stores it in a database. Every API call just reads from that database, sub-second, always.
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
 |---|---|
 | **FastAPI** | Auto OpenAPI/Swagger documentation, native asynchronous support, Pydantic type safety. |
 | **SQLAlchemy 2** | Type-safe ORM utilizing a composable query builder (filters chain as SQL `WHERE` clauses). |
-| **APScheduler** | Async scheduler running inside the FastAPI process — no extra workers or Redis required. |
+| **APScheduler** | Async scheduler running inside the FastAPI process, no extra workers or Redis required. |
 | **yfinance** | Light and reliable Yahoo Finance scraper to acquire stock market data. |
 | **pytest + httpx** | 36 tests against an in-memory SQLite database, including a single-round-trip assertion on the filter query. |
 

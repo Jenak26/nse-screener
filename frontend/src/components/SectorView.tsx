@@ -10,7 +10,7 @@ function Bar({ value, max, color }: { value: number; max: number; color: string 
   );
 }
 
-const f = (v: number | null, d = 1, suffix = "") => (v != null ? `${v.toFixed(d)}${suffix}` : "—");
+const f = (v: number | null, d = 1, suffix = "") => (v != null ? `${v.toFixed(d)}${suffix}` : "-");
 
 interface Props {
   onSelect: (sector: string) => void;

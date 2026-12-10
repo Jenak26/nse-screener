@@ -95,7 +95,7 @@ async def run_pipeline() -> None:
                 session.commit()
                 logger.info(f"Pipeline complete: upserted {len(stocks_data)} stocks")
             except Exception:
-                logger.exception("Pipeline DB write failed — rolling back")
+                logger.exception("Pipeline DB write failed, rolling back")
                 session.rollback()
             finally:
                 session.close()
