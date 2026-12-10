@@ -9,7 +9,10 @@ venv/
 dist/
 build/
 .pytest_cache/
-.claude/settings.local.json
-.claude/worktrees/
 .superpowers/
 docs/project-qa.md
+
+# AI assistant files (kept local)
+.claude/
+CLAUDE.md
+AGENTS.md
